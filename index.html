@@ -352,11 +352,25 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
      serve: [['y','b'],['b'],['b'],['y'],['b'],['b','r'],['b','r','g'],['g'],['b','r','g']], next: 8, anim: true},
     {el: document.getElementById('map-order'), tracks: ['r'], lines: [['r',0,4]], serve: [['r'],['r'],['r'],['r'],['r']], next: -1}
   ];
+  const ctx = document.createElement('canvas').getContext('2d');
+  /* Widest single word among the stop labels, measured at the horizontal-layout sizes (b 16px, others 14px) */
+  const longestWord = lis => {
+    let max = 0;
+    lis.forEach(li => li.querySelectorAll('b, .w, .n').forEach(e => {
+      const cs = getComputedStyle(e);
+      ctx.font = `${cs.fontWeight} ${e.tagName === 'B' ? 16 : 14}px ${cs.fontFamily}`;
+      e.innerText.split(/\s+/).forEach(w => { if (w) max = Math.max(max, ctx.measureText(w).width); });
+    }));
+    return Math.ceil(max) + 2;
+  };
   const render = M => {
     const el = M.el, svg = el.querySelector('svg'), lis = [...el.querySelectorAll('.stops>li')];
     const W = el.clientWidth;
     if (!W) return;
-    const hz = W / lis.length >= 100, gap = 14, pad = 14, band = pad*2 + (M.tracks.length - 1)*gap;
+    const gap = 14, pad = 14, band = pad*2 + (M.tracks.length - 1)*gap;
+    /* Horizontal only when every column fits its longest word without breaking it */
+    const col = (W - gap*(lis.length - 1)) / lis.length - 6;
+    const hz = col >= 100 && col >= longestWord(lis);
     el.classList.toggle('h', hz); el.classList.toggle('v', !hz);
     el.style.setProperty('--band', band + 'px');
     const tk = c => pad + M.tracks.indexOf(c)*gap;
