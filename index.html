@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Arciniega</title>
+<meta name="description" content="Pablo Arciniega, Software Architect and backend Tech Lead. I design platforms a small team can run, and I put AI into production. Remote from Ecuador.">
+<meta property="og:title" content="Pablo Arciniega, Software Architect">
+<meta property="og:description" content="13+ years with Node.js, TypeScript, AWS and GCP across e-commerce, logistics and applied AI.">
+<link rel="icon" id="fav" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm and exact, like transit signage: a CTO should trust it in one glance
+   IDEA the strip map above a metro car's doors: a career run as lines, stops and interchanges
+   PICTURE a schematic line diagram, four lines (flag yellow, blue, red, jungle green) meeting at Airpals, ending at a dashed "next stop"
+   COLOUR white ground, navy ink #0f1f38; line colours only ever as lines: #f0b400 #1d5fd1 #d62839 #16855a
+   TYPE Barlow superfamily: Semi Condensed 600 for heads and stops, Condensed 700 for figures, Barlow 400 for text
+   LAYOUT laptop: role and statement left, contact right, strip map full width beneath; phone: statement, contact, map turned vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1627);--ink:light-dark(#0f1f38,#e8eef3);--mute:light-dark(#4a5568,#9fb0c3);--rule:light-dark(#d5dbe3,#26364f);--y:light-dark(#f0b400,#ffc83d);--b:light-dark(#1d5fd1,#5c9dff);--r:light-dark(#d62839,#ff5c6a);--g:light-dark(#16855a,#45c48c);--sc:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--cd:"Barlow Condensed","Barlow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[lang=es] .en,:root[lang=en] .es{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{position:relative;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink);padding:4px max(5vw,16px)}
+@media(min-width:900px){.top{position:sticky;top:0}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}
+.brand{font-family:var(--sc);font-weight:600;font-size:20px;text-decoration:none;margin-right:auto;padding:10px 0}
+.links{display:flex;gap:0 24px}
+.links a{text-decoration:none;font-weight:500;padding:12px 0}
+.links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lang{display:flex;align-items:center;color:var(--mute)}
+.lang button{font:inherit;font-weight:600;background:none;border:0;color:var(--mute);min-width:40px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media(max-width:600px){.links{order:3;width:100%;overflow-x:auto;gap:0 18px}.links a{flex:none;font-size:16px}}
+.role{font-family:var(--sc);font-weight:500;font-size:19px;line-height:1.35;margin:0 0 16px;color:var(--mute)}
+h1{font-family:var(--sc);font-weight:600;font-size:clamp(36px,5.2vw,64px);line-height:1.04;letter-spacing:-.015em;margin:0;max-width:16em;text-wrap:balance}
+.side{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin:32px 0 0}
+.side p{margin:0;color:var(--mute);flex:1 1 100%}
+.side p b{color:var(--ink);font-weight:600}
+@media(min-width:900px){.side p{flex:0 1 auto}}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.cta:hover{text-decoration:underline;text-underline-offset:4px}
+.cta.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.tl{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;margin-right:22px}
+.side .tl{margin-right:0}
+.mapwrap{margin-top:56px}
+.map{position:relative}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.map .ln{fill:none}
+.map .st{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.map svg.pre .ln,.map svg.pre .st{opacity:0}
+.map svg.anim .ln{stroke-dasharray:1 2;animation:draw var(--t) linear var(--d) both}
+.map svg.anim .st{transform-box:fill-box;transform-origin:center;animation:pop .3s ease-out var(--d) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.map.h .stops{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;padding-top:calc(var(--band,60px) + 18px)}
+.map.v .stops{padding-left:calc(var(--band,60px) + 14px)}
+.stops .s{display:block;text-decoration:none;color:inherit;padding-right:6px}
+.stops a.s:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.stops b{display:block;font-family:var(--sc);font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:break-word}
+.stops .w{display:block;font-size:14px;font-weight:600;color:var(--mute);line-height:1.4}
+.stops .n{display:block;font-size:14px;line-height:1.4;color:var(--mute);margin-top:2px}
+.map.h .stops b{font-size:16px}
+.map.v .stops b{display:inline;margin-right:10px}
+.map.v .stops .w{display:inline}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:28px;height:8px;background:var(--c);margin-right:9px;vertical-align:middle}
+h2{font-family:var(--sc);font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.015em;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 44px;max-width:60ch}
+h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
+.strip{position:relative;padding:0 0 64px 52px;display:grid;gap:18px 56px;grid-template-columns:minmax(0,1fr)}
+.strip:last-child{padding-bottom:0}
+@media(min-width:880px){.strip{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}
+.strip::before{content:"";position:absolute;left:10px;top:8px;bottom:24px;width:8px;background:var(--line)}
+.strip:last-child::before{bottom:0}
+.strip::after{content:"";position:absolute;left:2px;top:0;width:24px;height:24px;border:3px solid var(--ink);border-radius:50%;background:var(--bg)}
+.fig b{display:block;font-family:var(--cd);font-weight:700;font-size:clamp(52px,6vw,72px);line-height:.95;letter-spacing:-.01em}
+.fig p{margin:8px 0 0;font-size:16px;line-height:1.45}
+.ctx{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.strip h3{font-size:26px;line-height:1.15;margin-bottom:12px}
+.strip .txt p{margin:0 0 14px;max-width:66ch}
+.strip .map{margin-top:22px}
+.pathlabel{font-size:15px;font-weight:600;margin:24px 0 0!important}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:16px;top:12px;bottom:12px;width:3px;background:var(--ink)}
+.route>li{display:grid;grid-template-columns:36px minmax(0,15rem) minmax(0,1fr);gap:6px 36px;padding:0 0 48px;align-items:start}
+.route>li:last-child{padding-bottom:0}
+@media(max-width:760px){.route>li{grid-template-columns:36px minmax(0,1fr)}.route>li>.body{grid-column:2}}
+.cap{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;gap:3px;padding:4px;border:3px solid var(--ink);border-radius:14px;background:var(--bg)}
+.cap i{display:block;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.cap.o{width:24px;height:24px;border-radius:50%}
+.cap.next{border-style:dashed}
+.route h3{font-size:24px;line-height:1.2}
+.pp{display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-1px}
+.pp svg{display:block;width:16px;height:16px}
+.meta{color:var(--mute);font-size:15px;line-height:1.5;margin:4px 0 0}
+.body p{margin:0 0 12px;max-width:70ch}
+.scroll{overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:16px}
+.mx th,.mx td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:center;font-weight:400}
+.mx th:first-child{text-align:left;padding-left:0}
+.mx thead th{font-family:var(--sc);font-weight:600;font-size:16px;vertical-align:bottom;border-bottom:2px solid var(--ink)}
+.mx tbody th{font-weight:500}
+@media(min-width:701px){.mx thead th:not(:first-child){width:9.5em}}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--ink);vertical-align:middle}
+.num{font-family:var(--cd);font-weight:700;font-size:22px;line-height:1}
+.also{margin:28px 0 0;max-width:72ch;color:var(--mute)}
+@media(max-width:700px){.mx{font-size:15px}.mx thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;padding:8px 0;width:36px}.mx td{padding:8px 2px}}
+.nextstop{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 36px;align-items:start}
+.nextstop .cap{margin-top:16px}
+.ns{display:grid;gap:20px 64px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.ns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.ns p{margin:0;max-width:52ch}
+.ns .cta{margin:14px 0 6px}
+.mail{display:block;font-family:var(--sc);font-size:clamp(26px,3.4vw,40px);font-weight:600;line-height:1.15;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;margin-bottom:6px}
+#copy .t1,#copy .t2,#copy.ok .t0,#copy.fail .t0{display:none}
+#copy.ok .t1,#copy.fail .t2{display:inline}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:72px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar wrap">
+    <a class="brand" href="#top">Pablo Arciniega</a>
+    <nav class="links" aria-label="Secciones / Sections">
+      <a href="#work"><span class="es">Proyectos</span><span class="en">Work</span></a>
+      <a href="#route"><span class="es">Recorrido</span><span class="en">Route</span></a>
+      <a href="#skills"><span class="es">Tecnologías</span><span class="en">Skills</span></a>
+      <a href="#contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="false">ES</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="true">EN</button></div>
+  </div>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap hero">
+      <p class="role"><span class="es">Arquitecto de Software y Tech Lead backend, con más de 13 años en Node.js, TypeScript, AWS y GCP</span><span class="en">Software Architect and backend Tech Lead, 13+ years with Node.js, TypeScript, AWS and GCP</span></p>
+      <h1><span class="es">Diseño plataformas que un equipo pequeño puede operar, y llevo la IA a producción.</span><span class="en">I design platforms a small team can run, and I put AI into production.</span></h1>
+    <div class="side">
+      <p><span class="es"><b>Remoto desde Ecuador (UTC-5)</b>, a tiempo completo o como contractor.</span><span class="en"><b>Remote from Ecuador (UTC-5)</b>, full-time or as a contractor.</span></p>
+      <a class="cta" href="mailto:parciniega67@gmail.com"><span class="es">Escríbeme</span><span class="en">Email me</span></a>
+      <a class="cta ghost es" href="cv/Pablo-Arciniega-CV-ES.pdf" target="_blank" rel="noopener" type="application/pdf">Descargar CV (PDF)</a>
+      <a class="cta ghost en" href="cv/Pablo-Arciniega-CV-EN.pdf" target="_blank" rel="noopener" type="application/pdf">Download CV (PDF)</a>
+      <a class="tl" href="https://www.linkedin.com/in/parciniega">LinkedIn</a>
+      <a class="tl" href="https://github.com/parciniegapdv">GitHub</a>
+    </div>
+    <div class="mapwrap">
+      <div class="map" id="map-career">
+        <svg aria-hidden="true"></svg>
+        <ol class="stops">
+          <li><a class="s" href="#trd"><b>TRD Digital</b><span class="w">2013</span><span class="n es">Desarrollador backend</span><span class="n en">Backend developer</span></a></li>
+          <li><a class="s" href="#trd"><b>Tech Lead</b><span class="w">2017</span><span class="n es">Lidera el backend del e-commerce</span><span class="n en">Leads the e-commerce backend</span></a></li>
+          <li><a class="s" href="#papagayodev"><b>PapagayoDev</b><span class="w">2019</span><span class="n es">Funda su consultora</span><span class="n en">Founds his consultancy</span></a></li>
+          <li><a class="s" href="#w-commerce"><b><span class="es">Grupo de restaurantes</span><span class="en">Restaurant group</span></b><span class="w">2021</span><span class="n es">Fin de línea: e-commerce en todas sus marcas</span><span class="n en">End of line: e-commerce across every brand</span></a></li>
+          <li><a class="s" href="#thoughtworks"><b>Thoughtworks</b><span class="w">2021</span><span class="n es">Plataforma Kafka, cliente Fortune 500</span><span class="n en">Kafka platform, Fortune 500 client</span></a></li>
+          <li><a class="s" href="#shippify"><b>Shippify</b><span class="w">2022</span><span class="n es">Última milla, dos equipos</span><span class="n en">Last mile, two teams</span></a></li>
+          <li><a class="s" href="#w-airpals"><b>Airpals</b><span class="w"><span class="es">2022 – hoy</span><span class="en">2022 – today</span></span><span class="n es">Plataforma courier desde cero</span><span class="n en">Courier platform from scratch</span></a></li>
+          <li><a class="s" href="#w-agent"><b><span class="es">Agente de IA</span><span class="en">AI agent</span></b><span class="w">PapagayoDev</span><span class="n es">Agenda citas médicas con RAG</span><span class="n en">Books medical appointments with RAG</span></a></li>
+          <li><a class="s" href="#contact"><b><span class="es">Próxima parada</span><span class="en">Next stop</span></b><span class="n es">Rol remoto de Tech Lead o Arquitecto</span><span class="n en">A remote Tech Lead or Architect role</span></a></li>
+        </ol>
+      </div>
+      <ul class="legend">
+        <li><i style="--c:var(--y)"></i>E-commerce</li>
+        <li><i style="--c:var(--b)"></i><span class="es">Backend y arquitectura</span><span class="en">Backend and architecture</span></li>
+        <li><i style="--c:var(--r)"></i><span class="es">Logística</span><span class="en">Logistics</span></li>
+        <li><i style="--c:var(--g)"></i><span class="es">IA aplicada</span><span class="en">Applied AI</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2><span class="es">Lo que construí</span><span class="en">What I built</span></h2>
+    <p class="sub"><span class="es">Cuatro proyectos, cada uno en su línea del mapa. Los clientes se mantienen anónimos.</span><span class="en">Four projects, each on its line of the map. Clients stay anonymous.</span></p>
+
+    <article class="strip" id="w-airpals" style="--line:var(--r)">
+      <div class="fig"><b><span class="es">6 meses</span><span class="en">6 months</span></b><p><span class="es">para entregar el MVP. Hoy la usan miles de usuarios de grandes clientes enterprise.</span><span class="en">to ship the MVP. It now serves thousands of users from major enterprise clients.</span></p></div>
+      <div class="txt">
+        <p class="ctx"><span class="es">Airpals Courier, 2022 – hoy</span><span class="en">Airpals Courier, 2022 – today</span></p>
+        <h3><span class="es">Una plataforma logística same-day, desde cero</span><span class="en">A same-day logistics platform, from scratch</span></h3>
+        <p class="es">Servicio de courier que opera en 3 estados de EE. UU. Elegí una arquitectura serverless orientada a eventos en GCP (Cloud Run, Cloud Functions, Pub/Sub, Firestore) para que un equipo de 2 ingenieros pudiera operarla, y modelé el negocio con DDD y decisiones documentadas en ADRs.</p>
+        <p class="en">A courier service operating in 3 U.S. states. I chose an event-driven serverless architecture on GCP (Cloud Run, Cloud Functions, Pub/Sub, Firestore) so a 2-engineer team could run it, and modelled the business with DDD and decisions documented in ADRs.</p>
+        <p class="pathlabel"><span class="es">El recorrido de un pedido</span><span class="en">An order's path</span></p>
+        <div class="map" id="map-order">
+          <svg aria-hidden="true"></svg>
+          <ol class="stops">
+            <li><div class="s"><b><span class="es">Clientes y agentes de IA</span><span class="en">Clients and AI agents</span></b><span class="n es">apps y servidor MCP</span><span class="n en">apps and MCP server</span></div></li>
+            <li><div class="s"><b><span class="es">API GraphQL</span><span class="en">GraphQL API</span></b><span class="n">Cloud Run</span></div></li>
+            <li><div class="s"><b><span class="es">Órdenes</span><span class="en">Orders</span></b><span class="n es">dominio DDD</span><span class="n en">DDD domain</span></div></li>
+            <li><div class="s"><b>Pub/Sub</b><span class="n es">eventos y reintentos</span><span class="n en">events and retries</span></div></li>
+            <li><div class="s"><b>3 carriers, Stripe, Twilio</b><span class="n es">consistencia eventual</span><span class="n en">eventually consistent</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="strip" id="w-agent" style="--line:var(--g)">
+      <div class="fig"><b>80%</b><p><span class="es">de las citas se resuelve sin intervención humana.</span><span class="en">of appointments are handled with no human intervention.</span></p></div>
+      <div class="txt">
+        <p class="ctx"><span class="es">PapagayoDev, para una aseguradora de salud</span><span class="en">PapagayoDev, for a health insurer</span></p>
+        <h3><span class="es">Un agente de IA que agenda citas médicas</span><span class="en">An AI agent that books medical appointments</span></h3>
+        <p class="es">Integrado con el sistema core del cliente, agenda citas y responde consultas con RAG, con modelos de Gemini y Claude orquestados en n8n. El core es un sistema legado que a su vez consulta a clínicas y médicos, así que añadí una capa de caché para la información recurrente y el agente no lo espera en cada paso.</p>
+        <p class="en">Integrated with the client's core system, it books appointments and answers questions via RAG, with Gemini and Claude models orchestrated in n8n. The core is a legacy system that in turn talks to clinics and doctors, so I added a cache layer for recurring information and the agent doesn't wait on it at every step.</p>
+      </div>
+    </article>
+
+    <article class="strip" id="w-dev" style="--line:var(--b)">
+      <div class="fig"><b>~50%</b><p><span class="es">menos tiempo de entrega de funcionalidades, con despliegues semanales a producción.</span><span class="en">less feature delivery time, with weekly production releases.</span></p></div>
+      <div class="txt">
+        <p class="ctx">Airpals Courier</p>
+        <h3><span class="es">IA dentro del proceso de desarrollo</span><span class="en">AI inside the development process</span></h3>
+        <p class="es">Introduje el desarrollo guiado por especificaciones y asistido por agentes de IA (GitHub Spec Kit, Claude Code, MCP): primero requisitos y plan, después código. También construí un servidor MCP que permite a agentes de IA cotizar envíos directamente en la plataforma.</p>
+        <p class="en">I introduced spec-driven, AI-agent-assisted development (GitHub Spec Kit, Claude Code, MCP): requirements and a plan first, code second. I also built an MCP server that lets AI agents quote deliveries directly on the platform.</p>
+      </div>
+    </article>
+
+    <article class="strip" id="w-commerce" style="--line:var(--y)">
+      <div class="fig"><b><span class="es">13 marcas</span><span class="en">13 brands</span></b><p><span class="es">y más de 450 locales, partiendo de una sola marca.</span><span class="en">and 450+ locations, starting from a single brand.</span></p></div>
+      <div class="txt">
+        <p class="ctx">TRD Digital, 2013 – 2021</p>
+        <h3><span class="es">E-commerce para un grupo de restaurantes</span><span class="en">E-commerce for a restaurant group</span></h3>
+        <p class="es">Lideré al equipo de 5 ingenieros que construyó desde cero, sobre AWS, la plataforma de e-commerce y la app móvil de un grupo multimarca líder de comida rápida en Ecuador, integradas con ERP, POS y pasarelas de pago para pedidos en línea de punta a punta.</p>
+        <p class="en">I led the 5-engineer team that built from scratch, on AWS, the e-commerce platform and mobile app for a leading multi-brand fast-food group in Ecuador, integrated with ERP, POS and payment gateways for end-to-end online ordering.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="route">
+  <div class="wrap">
+    <h2><span class="es">Recorrido</span><span class="en">The route</span></h2>
+    <p class="sub"><span class="es">De la parada más reciente al origen.</span><span class="en">From the latest stop back to the origin.</span></p>
+    <ol class="route">
+      <li id="airpals">
+        <span class="cap"><i style="--c:var(--b)"></i><i style="--c:var(--r)"></i><i style="--c:var(--g)"></i></span>
+        <div><h3>Airpals Courier</h3><p class="meta"><span class="es">Arquitecto de Software<br>Nueva York, EE. UU. (remoto)<br>nov 2022 – hoy</span><span class="en">Software Architect<br>New York, USA (remote)<br>Nov 2022 – today</span></p></div>
+        <div class="body">
+          <p class="es">Servicio de courier same-day y multi-carrier en 3 estados de EE. UU. Reporto al CTO y lidero un equipo backend de 2 ingenieros. Diseñé la gestión de órdenes con 3 proveedores de entrega y consistencia eventual del estado de cada orden, y definí el patrón de resiliencia para Stripe, Twilio y las APIs de seguimiento de los transportistas: webhooks verificados, reintentos y colas en Pub/Sub que absorben sus caídas.</p>
+          <p class="es">Coordiné con el equipo de ingeniería la auditoría SOC 2 hasta obtener la certificación: redacté las políticas de seguridad de la infraestructura y documenté el proceso de desarrollo.</p>
+          <p class="en">Same-day, multi-carrier courier service in 3 U.S. states. I report to the CTO and lead a backend team of 2 engineers. I designed order management across 3 delivery providers with eventually consistent order state, and defined the resilience pattern for Stripe, Twilio and carrier tracking APIs: verified webhooks, retries and Pub/Sub queues that absorb their failures.</p>
+          <p class="en">I coordinated the company's SOC 2 audit with the engineering team through to certification: I wrote the infrastructure security policies and documented the development process.</p>
+        </div>
+      </li>
+      <li id="shippify">
+        <span class="cap"><i style="--c:var(--b)"></i><i style="--c:var(--r)"></i></span>
+        <div><h3>Shippify Inc</h3><p class="meta"><span class="es">Arquitecto de Software<br>Ecuador<br>may 2022 – nov 2022</span><span class="en">Software Architect<br>Ecuador<br>May 2022 – Nov 2022</span></p></div>
+        <div class="body">
+          <p class="es">Startup de logística de última milla con presencia en 3 países. Lideré dos equipos de 4 ingenieros (8 en total), reportando al CTO, y rediseñé sobre Elasticsearch el microservicio de sugerencia de rutas para el despacho de órdenes, para que soportara grandes volúmenes de actualizaciones en tiempo real.</p>
+          <p class="en">Last-mile delivery startup operating in 3 countries. I led two teams of 4 engineers (8 in total), reporting to the CTO, and rebuilt on Elasticsearch the route-suggestion microservice used to dispatch orders, so it could keep up with high volumes of real-time updates.</p>
+        </div>
+      </li>
+      <li id="thoughtworks">
+        <span class="cap"><i style="--c:var(--b)"></i></span>
+        <div><h3>Thoughtworks</h3><p class="meta"><span class="es">Consultor<br>Ecuador (remoto, cliente de EE. UU.)<br>sep 2021 – abr 2022</span><span class="en">Consultant<br>Ecuador (remote, U.S. client)<br>Sep 2021 – Apr 2022</span></p></div>
+        <div class="body">
+          <p class="es">En el equipo de plataforma mantuve y di soporte a la plataforma de streaming de eventos Apache Kafka sobre AWS que llevaba la mensajería transaccional entre microservicios de un cliente Fortune 500, con un uptime del 99,99%. Gestioné su infraestructura como código con Terraform y sus políticas de acceso IAM, con TDD, pair programming y CI/CD en un equipo distribuido.</p>
+          <p class="en">On the platform team I maintained and supported the Apache Kafka event-streaming platform on AWS that carried transactional messaging between microservices for a Fortune 500 client, at 99.99% uptime. I managed its infrastructure as code with Terraform and its IAM access policies, with TDD, pair programming and CI/CD in a distributed team.</p>
+        </div>
+      </li>
+      <li id="papagayodev">
+        <span class="cap"><i style="--c:var(--b)"></i><i style="--c:var(--g)"></i></span>
+        <div><h3>PapagayoDev<span class="pp" aria-hidden="true"></span></h3><p class="meta"><span class="es">Fundador y Arquitecto de Software e IA, por proyectos<br>Ecuador<br>oct 2019 – hoy</span><span class="en">Founder and Software/AI Architect, project-based<br>Ecuador<br>Oct 2019 – today</span></p></div>
+        <div class="body">
+          <p class="es">Consultora de software que fundé, de desarrollo a medida y productos propios. Su equipo de 7 personas lleva la operación diaria; mi participación es puntual, en arquitectura, y no compite con un rol a tiempo completo.</p>
+          <p class="es">Además del agente de IA, diseñé desde cero la arquitectura del CRM de la misma aseguradora, que atiende a clientes de bancos e instituciones financieras aliadas con agendamiento de citas y atención multicanal, y reportes en Metabase. También co-diseñé con el arquitecto líder un CRM de gestión de cobranzas y construí su sincronización de datos con SAP; hoy lo usan 3 instituciones financieras y 1 empresa de retail.</p>
+          <p class="en">Software consultancy I founded, doing custom development and in-house products. Its team of 7 runs day-to-day operations; my involvement is occasional, on architecture, and doesn't compete with a full-time role.</p>
+          <p class="en">Besides the AI agent, I designed from scratch the architecture of the same insurer's CRM, which serves customers of partner banks and financial institutions with appointment scheduling, multichannel customer service and Metabase reporting. I also co-designed a collections-management CRM with the lead architect and built its SAP data sync; it is now used by 3 financial institutions and 1 retailer.</p>
+        </div>
+      </li>
+      <li id="trd">
+        <span class="cap"><i style="--c:var(--y)"></i><i style="--c:var(--b)"></i></span>
+        <div><h3>TRD Digital</h3><p class="meta"><span class="es">Tech Lead backend<br>Ecuador<br>sep 2013 – sep 2021</span><span class="en">Backend Tech Lead<br>Ecuador<br>Sep 2013 – Sep 2021</span></p></div>
+        <div class="body">
+          <p class="es">Empresa de software especializada en e-commerce y omnicanalidad para cadenas de restaurantes. Entré como desarrollador backend en septiembre de 2013 y pasé a Tech Lead en enero de 2017; el proyecto central fue el e-commerce del grupo de restaurantes descrito arriba.</p>
+          <p class="en">Software company specialized in e-commerce and omnichannel solutions for restaurant chains. I joined as a backend developer in September 2013 and became Tech Lead in January 2017; the core project was the restaurant group's e-commerce described above.</p>
+        </div>
+      </li>
+      <li id="origin">
+        <span class="cap o"></span>
+        <div><h3><span class="es">Origen</span><span class="en">Origin</span></h3><p class="meta">Ibarra, Ecuador</p></div>
+        <div class="body">
+          <p class="es">Ingeniería en Sistemas (2009 – 2015) y Maestría en Tecnologías de la Información y Comunicación (2019 – 2021), ambas en la Pontificia Universidad Católica del Ecuador. Elegí Sistemas porque quería hacer videojuegos.</p>
+          <p class="es">Español nativo. Inglés intermedio alto (B2), con experiencia trabajando a diario con equipos y clientes de EE. UU.</p>
+          <p class="en">Systems Engineering (2009 – 2015) and a Master's in Information and Communication Technologies (2019 – 2021), both at Pontificia Universidad Católica del Ecuador. I chose Systems Engineering because I wanted to make video games.</p>
+          <p class="en">Native Spanish. Upper-intermediate English (B2), with day-to-day experience working with U.S. teams and clients.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2><span class="es">Qué usé y dónde</span><span class="en">What I used, and where</span></h2>
+    <p class="sub"><span class="es">En producción, por empresa. La primera fila es el tamaño del equipo que lideré.</span><span class="en">In production, by company. The first row is the size of the team I led.</span></p>
+    <div class="scroll">
+      <table class="mx">
+        <thead><tr><th scope="col"><span class="sr"><span class="es">Tecnología</span><span class="en">Technology</span></span></th><th scope="col">TRD Digital</th><th scope="col">Thoughtworks</th><th scope="col">Shippify</th><th scope="col">Airpals</th><th scope="col">PapagayoDev</th></tr></thead>
+        <tbody id="mx"></tbody>
+      </table>
+    </div>
+    <p class="also"><span class="es">También: TypeScript, NestJS, Express, REST / OpenAPI, microservicios, serverless, Redis, Docker, TDD con Jest y Vitest, Metabase. En liderazgo: mentoring, contratación técnica, roadmaps y estimaciones, gestión de stakeholders y code reviews.</span><span class="en">Also: TypeScript, NestJS, Express, REST / OpenAPI, microservices, serverless, Redis, Docker, TDD with Jest and Vitest, Metabase. In leadership: mentoring, technical hiring, roadmaps and estimation, stakeholder management and code reviews.</span></p>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="nextstop">
+      <span class="cap next"><i style="--c:var(--b)"></i><i style="--c:var(--r)"></i><i style="--c:var(--g)"></i></span>
+      <div class="ns">
+        <div>
+          <h2><span class="es">Próxima parada</span><span class="en">Next stop</span></h2>
+          <p><span class="es">Estoy abierto a roles remotos como Tech Lead, Arquitecto de Software o líder de ingeniería backend, a tiempo completo o como contractor.</span><span class="en">I'm open to remote roles as a Tech Lead, Software Architect or backend engineering lead, full-time or as a contractor.</span></p>
+        </div>
+        <div>
+          <a class="mail" href="mailto:parciniega67@gmail.com">parciniega67@gmail.com</a>
+          <button type="button" class="cta" id="copy"><span class="t0"><span class="es">Copiar correo</span><span class="en">Copy email</span></span><span class="t1"><span class="es">Copiado</span><span class="en">Copied</span></span><span class="t2"><span class="es">Cópialo a mano</span><span class="en">Copy it by hand</span></span></button><br>
+          <a class="tl" href="https://www.linkedin.com/in/parciniega">LinkedIn</a><a class="tl" href="https://github.com/parciniegapdv">GitHub</a><br>
+          <a class="tl" href="cv/Pablo-Arciniega-CV-ES.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="es">CV en español (PDF)</span><span class="en">CV in Spanish (PDF)</span></a><a class="tl" href="cv/Pablo-Arciniega-CV-EN.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="es">CV en inglés (PDF)</span><span class="en">CV in English (PDF)</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Pablo Arciniega</span><span>Ecuador, UTC-5</span></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  const root = document.documentElement;
+  const L = (es, en) => `<span class="es">${es}</span><span class="en">${en}</span>`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = {y:'var(--y)', b:'var(--b)', r:'var(--r)', g:'var(--g)'};
+  let fontsReady = false;
+
+  /* Strip maps: horizontal when each stop gets 100px, otherwise vertical */
+  const maps = [
+    {el: document.getElementById('map-career'), tracks: ['y','b','r','g'],
+     lines: [['y',0,3],['b',0,8],['r',5,8],['g',6,8]],
+     serve: [['y','b'],['b'],['b'],['y'],['b'],['b','r'],['b','r','g'],['g'],['b','r','g']], next: 8, anim: true},
+    {el: document.getElementById('map-order'), tracks: ['r'], lines: [['r',0,4]], serve: [['r'],['r'],['r'],['r'],['r']], next: -1}
+  ];
+  const render = M => {
+    const el = M.el, svg = el.querySelector('svg'), lis = [...el.querySelectorAll('.stops>li')];
+    const W = el.clientWidth;
+    if (!W) return;
+    const hz = W / lis.length >= 100, gap = 14, pad = 14, band = pad*2 + (M.tracks.length - 1)*gap;
+    el.classList.toggle('h', hz); el.classList.toggle('v', !hz);
+    el.style.setProperty('--band', band + 'px');
+    const tk = c => pad + M.tracks.indexOf(c)*gap;
+    const pos = lis.map(li => (hz ? li.offsetLeft : li.offsetTop) + 11);
+    const pt = (a, c) => hz ? [a, c] : [c, a];
+    const p0 = pos[0], span = Math.max(1, pos[pos.length - 1] - p0), DUR = 1.4;
+    const wait = !!(M.anim && !M.played && !still && !fontsReady);
+    const play = !!(M.anim && !M.played && !still && fontsReady);
+    if (play) M.played = true;
+    let s = '';
+    for (const [c, a, b] of M.lines) {
+      const [x1, y1] = pt(pos[a], tk(c)), [x2, y2] = pt(pos[b], tk(c));
+      const d = ((pos[a] - p0)/span*DUR).toFixed(2), t = Math.max(.05, (pos[b] - pos[a])/span*DUR).toFixed(2);
+      s += `<path class="ln" d="M${x1} ${y1}L${x2} ${y2}" stroke="${C[c]}" stroke-width="8" pathLength="1" style="--d:${d}s;--t:${t}s"/>`;
+    }
+    M.serve.forEach((sv, i) => {
+      const ks = sv.map(tk), lo = Math.min(...ks) - 9, hi = Math.max(...ks) + 9;
+      const d = ((pos[i] - p0)/span*DUR).toFixed(2), dash = i === M.next ? ' stroke-dasharray="4 3"' : '';
+      if (sv.length === 1) { const [cx, cy] = pt(pos[i], ks[0]); s += `<circle class="st" cx="${cx}" cy="${cy}" r="8" style="--d:${d}s"${dash}/>`; }
+      else { const [x, y] = pt(pos[i] - 9, lo); s += `<rect class="st" x="${x}" y="${y}" width="${hz ? 18 : hi - lo}" height="${hz ? hi - lo : 18}" rx="9" style="--d:${d}s"${dash}/>`; }
+    });
+    svg.classList.toggle('pre', wait);
+    svg.classList.toggle('anim', play);
+    svg.innerHTML = s;
+  };
+  const renderAll = () => maps.forEach(render);
+  const ro = new ResizeObserver(entries => entries.forEach(e => { const M = maps.find(m => m.el === e.target); if (M) render(M); }));
+  maps.forEach(M => ro.observe(M.el));
+  const go = () => { if (!fontsReady) { fontsReady = true; renderAll(); } };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  setTimeout(go, 1500);
+
+  /* Evidence matrix: TRD, Thoughtworks, Shippify, Airpals, PapagayoDev */
+  const rows = [
+    ['Equipo liderado (ingenieros)', 'Team led (engineers)', [5,0,8,2,0], 1],
+    ['Node.js', 'Node.js', [1,0,1,1,1]],
+    ['AWS', 'AWS', [1,1,0,0,1]],
+    ['GCP serverless (Cloud Run, Cloud Functions, Firestore)', 'GCP serverless (Cloud Run, Cloud Functions, Firestore)', [0,0,0,1,0]],
+    ['Eventos y streaming (Kafka, Pub/Sub)', 'Events and streaming (Kafka, Pub/Sub)', [0,1,0,1,0]],
+    ['Infraestructura como código (Terraform)', 'Infrastructure as code (Terraform)', [0,1,0,0,0]],
+    ['GraphQL', 'GraphQL', [0,0,0,1,0]],
+    ['Elasticsearch', 'Elasticsearch', [0,0,1,0,0]],
+    ['MongoDB', 'MongoDB', [0,0,0,1,1]],
+    ['PostgreSQL y MySQL', 'PostgreSQL and MySQL', [0,0,0,0,1]],
+    ['Integraciones de pago', 'Payment integrations', [1,0,0,1,0]],
+    ['CI/CD (GitHub Actions, GitLab CI)', 'CI/CD (GitHub Actions, GitLab CI)', [0,1,0,1,0]],
+    ['DDD y ADRs', 'DDD and ADRs', [0,0,0,1,0]],
+    ['LLMs y RAG (Gemini, Claude, n8n)', 'LLMs and RAG (Gemini, Claude, n8n)', [0,0,0,0,1]],
+    ['MCP y desarrollo con agentes de IA', 'MCP and agent-assisted development', [0,0,0,1,0]],
+    ['Next.js y React', 'Next.js and React', [0,0,0,0,1]]
+  ];
+  document.getElementById('mx').innerHTML = rows.map(([es, en, v, n]) =>
+    `<tr><th scope="row">${L(es, en)}</th>${v.map(x => `<td>${!x ? '' : n ? `<span class="num">${x}</span>` : `<span class="dot"></span><span class="sr">${L('sí', 'yes')}</span>`}</td>`).join('')}</tr>`).join('');
+
+  /* Pixel papagayo: favicon and the PapagayoDev stop */
+  const PX = ['..RRR...','.RRWKR..','.RRRRKK.','.RRRRK..','.RYYRR..','..BYYR..','..BBR...','...RR...'];
+  const PC = {R:'#d62839', Y:'#f0b400', B:'#1d5fd1', K:'#0f1f38', W:'#ffffff'};
+  const parrot = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" shape-rendering="crispEdges">' +
+    PX.map((r, y) => [...r].map((c, x) => PC[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${PC[c]}"/>` : '').join('')).join('') + '</svg>';
+  document.getElementById('fav').href = 'data:image/svg+xml,' + encodeURIComponent(parrot);
+  document.querySelectorAll('.pp').forEach(e => { e.innerHTML = parrot; });
+
+  /* Copy email */
+  const cb = document.getElementById('copy');
+  cb.addEventListener('click', async () => {
+    cb.classList.remove('ok', 'fail');
+    try { await navigator.clipboard.writeText('parciniega67@gmail.com'); cb.classList.add('ok'); }
+    catch (e) { cb.classList.add('fail'); }
+    setTimeout(() => cb.classList.remove('ok', 'fail'), 2400);
+  });
+
+  /* Language */
+  const lb = [...document.querySelectorAll('.lang button')];
+  const setLang = (l, save) => {
+    root.lang = l;
+    lb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    if (save) { try { localStorage.setItem('pa-lang', l); } catch (e) {} }
+    renderAll();
+  };
+  lb.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
+  let start = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+  try { const s = localStorage.getItem('pa-lang'); if (s === 'es' || s === 'en') start = s; } catch (e) {}
+  setLang(start, false);
+}
+</script>
+</body>
+</html>
