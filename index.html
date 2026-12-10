@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo Arciniega · Software Architect and backend Tech Lead</title>
-<meta name="description" content="Pablo Arciniega, Software Architect and backend Tech Lead. I design platforms a small team can run, and I put AI into production. Remote from Ecuador.">
-<meta property="og:title" content="Pablo Arciniega, Software Architect">
+<title>Pablo Arciniega · Hands-on backend Tech Lead and Software Architect</title>
+<meta name="description" content="Pablo Arciniega, hands-on backend Tech Lead and Software Architect. I lead backend teams from inside the code, and I put AI into production. Remote from Ecuador.">
+<meta property="og:title" content="Pablo Arciniega, hands-on backend Tech Lead">
 <meta property="og:description" content="13+ years with Node.js, TypeScript, AWS and GCP across e-commerce, logistics and applied AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parciniegapdv.github.io/">
@@ -150,6 +150,13 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
 .mail{display:block;font-family:var(--sc);font-size:clamp(26px,3.4vw,40px);font-weight:600;line-height:1.15;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;margin-bottom:6px}
 .copy .t1,.copy .t2,.copy.ok .t0,.copy.fail .t0{display:none}
 .copy.ok .t1,.copy.fail .t2{display:inline}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:32px 40px;counter-reset:h}
+@media(min-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.how{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.how li{border-top:3px solid var(--ink);padding-top:14px;counter-increment:h}
+.how li::before{content:counter(h,decimal-leading-zero);display:block;font-family:var(--cd);font-weight:700;font-size:22px;line-height:1;color:var(--mute);margin-bottom:10px}
+.how h3{font-size:22px;line-height:1.2;margin-bottom:8px}
+.how p{margin:0;font-size:16px;line-height:1.55}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:72px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -159,6 +166,7 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
   <div class="bar wrap">
     <a class="brand" href="#top">Pablo Arciniega</a>
     <nav class="links" aria-label="Secciones / Sections">
+      <a href="#how"><span class="es">Cómo trabajo</span><span class="en">How I work</span></a>
       <a href="#work"><span class="es">Proyectos</span><span class="en">Work</span></a>
       <a href="#route"><span class="es">Recorrido</span><span class="en">Route</span></a>
       <a href="#skills"><span class="es">Tecnologías</span><span class="en">Skills</span></a>
@@ -171,8 +179,8 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
 <main id="top" tabindex="-1">
 <section class="band">
   <div class="wrap hero">
-      <p class="role"><span class="es">Arquitecto de Software y Tech Lead backend, con más de 13 años en Node.js, TypeScript, AWS y GCP</span><span class="en">Software Architect and backend Tech Lead, 13+ years with Node.js, TypeScript, AWS and GCP</span></p>
-      <h1><span class="es">Diseño plataformas que un equipo pequeño puede operar, y llevo la IA a producción.</span><span class="en">I design platforms a small team can run, and I put AI into production.</span></h1>
+      <p class="role"><span class="es">Tech Lead backend y Arquitecto de Software que sigue programando, con más de 13 años en Node.js y TypeScript sobre AWS y GCP</span><span class="en">Hands-on backend Tech Lead and Software Architect, 13+ years writing Node.js and TypeScript on AWS and GCP</span></p>
+      <h1><span class="es">Lidero equipos backend desde el código, y llevo la IA a producción.</span><span class="en">I lead backend teams from inside the code, and I put AI into production.</span></h1>
     <div class="side">
       <p><span class="es"><b>Remoto desde Ecuador (UTC-5)</b>, a tiempo completo o como contractor.</span><span class="en"><b>Remote from Ecuador (UTC-5)</b>, full-time or as a contractor.</span></p>
       <a class="cta" href="mailto:parciniega67@gmail.com"><span class="es">Escríbeme</span><span class="en">Email me</span></a>
@@ -185,7 +193,7 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
       <li><a href="#w-airpals" style="--c:var(--r)"><b><span class="es">6 meses</span><span class="en">6 months</span></b><span class="d"><span class="es">al MVP de una plataforma courier same-day</span><span class="en">to the MVP of a same-day courier platform</span></span></a></li>
       <li><a href="#w-agent" style="--c:var(--g)"><b>80%</b><span class="d"><span class="es">de las citas médicas las agenda un agente de IA, sin intervención humana</span><span class="en">of medical appointments booked by an AI agent, with no human intervention</span></span></a></li>
       <li><a href="#w-dev" style="--c:var(--b)"><b>~50%</b><span class="d"><span class="es">menos tiempo de entrega con desarrollo guiado por especificaciones</span><span class="en">less feature delivery time with spec-driven development</span></span></a></li>
-      <li><a href="#airpals" style="--c:var(--b)"><b>SOC 2</b><span class="d"><span class="es">auditoría coordinada hasta obtener la certificación</span><span class="en">audit coordinated through to certification</span></span></a></li>
+      <li><a href="#w-commerce" style="--c:var(--y)"><b><span class="es">13 marcas</span><span class="en">13 brands</span></b><span class="d"><span class="es">en un mismo e-commerce, partiendo de una sola marca</span><span class="en">on one e-commerce platform, starting from a single brand</span></span></a></li>
     </ul>
     <div class="mapwrap">
       <div class="map" id="map-career">
@@ -199,7 +207,7 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
           <li><a class="s" href="#shippify"><b>Shippify</b><span class="w">2022</span><span class="n es">Última milla, dos equipos</span><span class="n en">Last mile, two teams</span></a></li>
           <li><a class="s" href="#w-airpals"><b>Airpals</b><span class="w"><span class="es">2022 – hoy</span><span class="en">2022 – today</span></span><span class="n es">Plataforma courier desde cero</span><span class="n en">Courier platform from scratch</span></a></li>
           <li><a class="s" href="#w-agent"><b><span class="es">Agente de IA</span><span class="en">AI agent</span></b><span class="w">PapagayoDev</span><span class="n es">Agenda citas médicas con RAG</span><span class="n en">Books medical appointments with RAG</span></a></li>
-          <li><a class="s" href="#contact"><b><span class="es">Próxima parada</span><span class="en">Next stop</span></b><span class="n es">Rol remoto de Tech Lead o Arquitecto</span><span class="n en">A remote Tech Lead or Architect role</span></a></li>
+          <li><a class="s" href="#contact"><b><span class="es">Próxima parada</span><span class="en">Next stop</span></b><span class="n es">Rol remoto de Tech Lead o Arquitecto que programa</span><span class="n en">A hands-on remote Tech Lead or Architect role</span></a></li>
         </ol>
       </div>
       <ul class="legend">
@@ -209,6 +217,35 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
         <li><i style="--c:var(--g)"></i><span class="es">IA aplicada</span><span class="en">Applied AI</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2><span class="es">Lidero desde el código</span><span class="en">I lead from inside the code</span></h2>
+    <p class="sub"><span class="es">Diseño la arquitectura, y también escribo y reviso el código que llega a producción.</span><span class="en">I design the architecture, and I also write and review the code that reaches production.</span></p>
+    <ol class="how">
+      <li>
+        <h3><span class="es">Construyo lo que diseño</span><span class="en">I build what I design</span></h3>
+        <p class="es">En Airpals diseñé y construí desde cero la plataforma logística con un equipo backend de 2, incluido un primer servidor MCP para que agentes de IA coticen envíos. En mi consultora construí la sincronización de datos con SAP de un CRM de cobranzas.</p>
+        <p class="en">At Airpals I designed and built the logistics platform from scratch with a backend team of 2, including a first MCP server that lets AI agents quote deliveries. At my consultancy I built the SAP data sync for a collections CRM.</p>
+      </li>
+      <li>
+        <h3><span class="es">Dimensiono la arquitectura según el equipo</span><span class="en">I size the architecture to the team</span></h3>
+        <p class="es">Elegí serverless y eventos en GCP para que 2 ingenieros pudieran operar toda la plataforma. En Shippify reconstruí sobre Elasticsearch el servicio de sugerencia de rutas cuando el volumen lo pidió.</p>
+        <p class="en">I chose serverless and events on GCP so 2 engineers could run the whole platform. At Shippify I rebuilt the route-suggestion service on Elasticsearch when volume demanded it.</p>
+      </li>
+      <li>
+        <h3><span class="es">Asumo que los terceros fallan</span><span class="en">I assume third parties will fail</span></h3>
+        <p class="es">Webhooks verificados, reintentos y colas en Pub/Sub alrededor de Stripe, Twilio y las APIs de los transportistas, para que sus caídas no lleguen al pedido.</p>
+        <p class="en">Verified webhooks, retries and Pub/Sub queues around Stripe, Twilio and the carriers' APIs, so their outages never reach the order.</p>
+      </li>
+      <li>
+        <h3><span class="es">Predico con el ejemplo</span><span class="en">I set the bar by example</span></h3>
+        <p class="es">Code reviews, TDD con Jest y Vitest, decisiones escritas en ADRs y desarrollo guiado por especificaciones con agentes de IA. He liderado equipos de hasta 8 ingenieros.</p>
+        <p class="en">Code reviews, TDD with Jest and Vitest, decisions written down in ADRs and spec-driven development with AI agents. I've led teams of up to 8 engineers.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -222,8 +259,8 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
       <div class="txt">
         <p class="ctx"><span class="es">Airpals Courier, 2022 – hoy</span><span class="en">Airpals Courier, 2022 – today</span></p>
         <h3><span class="es">Una plataforma logística same-day, desde cero</span><span class="en">A same-day logistics platform, from scratch</span></h3>
-        <p class="es">Servicio de courier que opera en 3 estados de EE. UU. Elegí una arquitectura serverless orientada a eventos en GCP (Cloud Run, Cloud Functions, Pub/Sub, Firestore) para que un equipo de 2 ingenieros pudiera operarla, y modelé el negocio con DDD y decisiones documentadas en ADRs.</p>
-        <p class="en">A courier service operating in 3 U.S. states. I chose an event-driven serverless architecture on GCP (Cloud Run, Cloud Functions, Pub/Sub, Firestore) so a 2-engineer team could run it, and modelled the business with DDD and decisions documented in ADRs.</p>
+        <p class="es">Servicio de courier que opera en 3 estados de EE. UU. La diseñé y la construí desde cero liderando un equipo backend de 2 ingenieros: una arquitectura serverless orientada a eventos en GCP (Cloud Run, Cloud Functions, Pub/Sub, Firestore) que ese equipo puede operar, con el negocio modelado en DDD y las decisiones documentadas en ADRs.</p>
+        <p class="en">A courier service operating in 3 U.S. states. I designed and built it from scratch while leading a backend team of 2: an event-driven serverless architecture on GCP (Cloud Run, Cloud Functions, Pub/Sub, Firestore) that team can run, with the business modelled in DDD and decisions documented in ADRs.</p>
         <p class="pathlabel"><span class="es">El recorrido de un pedido</span><span class="en">An order's path</span></p>
         <div class="map" id="map-order">
           <svg aria-hidden="true"></svg>
@@ -243,8 +280,8 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
       <div class="txt">
         <p class="ctx"><span class="es">PapagayoDev, para una aseguradora de salud</span><span class="en">PapagayoDev, for a health insurer</span></p>
         <h3><span class="es">Un agente de IA que agenda citas médicas</span><span class="en">An AI agent that books medical appointments</span></h3>
-        <p class="es">Integrado con el sistema core del cliente, agenda citas y responde consultas con RAG, con modelos de Gemini y Claude orquestados en n8n. El core es un sistema legado que a su vez consulta a clínicas y médicos, así que añadí una capa de caché para la información recurrente y el agente no lo espera en cada paso.</p>
-        <p class="en">Integrated with the client's core system, it books appointments and answers questions via RAG, with Gemini and Claude models orchestrated in n8n. The core is a legacy system that in turn talks to clinics and doctors, so I added a cache layer for recurring information and the agent doesn't wait on it at every step.</p>
+        <p class="es">Lo diseñé y lo llevé a producción. Integrado con el sistema core del cliente, agenda citas y responde consultas con RAG, con modelos de Gemini y Claude orquestados en n8n. El core es un sistema legado que a su vez consulta a clínicas y médicos, así que añadí una capa de caché para la información recurrente y el agente no lo espera en cada paso.</p>
+        <p class="en">I designed it and shipped it to production. Integrated with the client's core system, it books appointments and answers questions via RAG, with Gemini and Claude models orchestrated in n8n. The core is a legacy system that in turn talks to clinics and doctors, so I added a cache layer for recurring information and the agent doesn't wait on it at every step.</p>
       </div>
     </article>
 
@@ -263,8 +300,8 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
       <div class="txt">
         <p class="ctx">TRD Digital, 2013 – 2021</p>
         <h3><span class="es">E-commerce para un grupo de restaurantes</span><span class="en">E-commerce for a restaurant group</span></h3>
-        <p class="es">Lideré al equipo de 5 ingenieros que construyó desde cero, sobre AWS, la plataforma de e-commerce y la app móvil de un grupo multimarca líder de comida rápida en Ecuador, integradas con ERP, POS y pasarelas de pago para pedidos en línea de punta a punta.</p>
-        <p class="en">I led the 5-engineer team that built from scratch, on AWS, the e-commerce platform and mobile app for a leading multi-brand fast-food group in Ecuador, integrated with ERP, POS and payment gateways for end-to-end online ordering.</p>
+        <p class="es">Entré como desarrollador backend y pasé a liderar al equipo de 5 ingenieros que construyó desde cero, sobre AWS, la plataforma de e-commerce y la app móvil de un grupo multimarca líder de comida rápida en Ecuador, integradas con ERP, POS y pasarelas de pago para pedidos en línea de punta a punta.</p>
+        <p class="en">I joined as a backend developer and went on to lead the 5-engineer team that built from scratch, on AWS, the e-commerce platform and mobile app for a leading multi-brand fast-food group in Ecuador, integrated with ERP, POS and payment gateways for end-to-end online ordering.</p>
       </div>
     </article>
   </div>
@@ -279,11 +316,11 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
         <span class="cap"><i style="--c:var(--b)"></i><i style="--c:var(--r)"></i><i style="--c:var(--g)"></i></span>
         <div><h3>Airpals Courier</h3><p class="meta"><span class="es">Arquitecto de Software<br>Nueva York, EE. UU. (remoto)<br>nov 2022 – hoy</span><span class="en">Software Architect<br>New York, USA (remote)<br>Nov 2022 – today</span></p></div>
         <details class="body" open>
-          <summary><span><span class="es">Plataforma courier desde cero, equipo backend de 2 y SOC 2</span><span class="en">Courier platform from scratch, backend team of 2 and SOC 2</span></span></summary>
+          <summary><span><span class="es">Plataforma courier construida desde cero, con un equipo backend de 2</span><span class="en">Courier platform built from scratch, with a backend team of 2</span></span></summary>
           <p class="es">Servicio de courier same-day y multi-carrier en 3 estados de EE. UU. Reporto al CTO y lidero un equipo backend de 2 ingenieros. Diseñé la gestión de órdenes con 3 proveedores de entrega y consistencia eventual del estado de cada orden, y definí el patrón de resiliencia para Stripe, Twilio y las APIs de seguimiento de los transportistas: webhooks verificados, reintentos y colas en Pub/Sub que absorben sus caídas.</p>
-          <p class="es">Coordiné con el equipo de ingeniería la auditoría SOC 2 hasta obtener la certificación: redacté las políticas de seguridad de la infraestructura y documenté el proceso de desarrollo.</p>
+          <p class="es">También coordiné con el equipo de ingeniería la auditoría SOC 2 hasta obtener la certificación: redacté las políticas de seguridad de la infraestructura y documenté el proceso de desarrollo.</p>
           <p class="en">Same-day, multi-carrier courier service in 3 U.S. states. I report to the CTO and lead a backend team of 2 engineers. I designed order management across 3 delivery providers with eventually consistent order state, and defined the resilience pattern for Stripe, Twilio and carrier tracking APIs: verified webhooks, retries and Pub/Sub queues that absorb their failures.</p>
-          <p class="en">I coordinated the company's SOC 2 audit with the engineering team through to certification: I wrote the infrastructure security policies and documented the development process.</p>
+          <p class="en">I also coordinated the company's SOC 2 audit with the engineering team through to certification: I wrote the infrastructure security policies and documented the development process.</p>
         </details>
       </li>
       <li id="shippify">
@@ -350,7 +387,7 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
         <tbody id="mx"></tbody>
       </table>
     </div>
-    <p class="also"><span class="es">También: NestJS, Express, REST / OpenAPI, microservicios, serverless, Redis, Docker, TDD con Jest y Vitest, Metabase. En liderazgo: mentoring, contratación técnica, roadmaps y estimaciones, gestión de stakeholders y code reviews.</span><span class="en">Also: NestJS, Express, REST / OpenAPI, microservices, serverless, Redis, Docker, TDD with Jest and Vitest, Metabase. In leadership: mentoring, technical hiring, roadmaps and estimation, stakeholder management and code reviews.</span></p>
+    <p class="also"><span class="es">También: NestJS, Express, REST / OpenAPI, microservicios, serverless, Redis, Docker, TDD con Jest y Vitest, Metabase. En liderazgo: code reviews, mentoring, contratación técnica, roadmaps y estimaciones, y gestión de stakeholders.</span><span class="en">Also: NestJS, Express, REST / OpenAPI, microservices, serverless, Redis, Docker, TDD with Jest and Vitest, Metabase. In leadership: code reviews, mentoring, technical hiring, roadmaps and estimation, and stakeholder management.</span></p>
   </div>
 </section>
 
@@ -361,7 +398,7 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
       <div class="ns">
         <div>
           <h2><span class="es">Próxima parada</span><span class="en">Next stop</span></h2>
-          <p><span class="es">Estoy abierto a roles remotos como Tech Lead o Arquitecto de Software, a tiempo completo o como contractor.</span><span class="en">I'm open to remote roles as a Tech Lead or Software Architect, full-time or as a contractor.</span></p>
+          <p><span class="es">Busco un rol remoto de Tech Lead o Arquitecto de Software en el que siga escribiendo código, a tiempo completo o como contractor.</span><span class="en">I'm looking for a remote Tech Lead or Software Architect role where I keep writing code, full-time or as a contractor.</span></p>
         </div>
         <div>
           <a class="mail" href="mailto:parciniega67@gmail.com">parciniega67@gmail.com</a>
@@ -490,8 +527,8 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
   /* Language */
   const lb = [...document.querySelectorAll('.lang button')];
   const T = {
-    es: ['Pablo Arciniega · Arquitecto de Software y Tech Lead backend', 'Pablo Arciniega, Arquitecto de Software y Tech Lead backend. Diseño plataformas que un equipo pequeño puede operar, y llevo la IA a producción. Remoto desde Ecuador.'],
-    en: ['Pablo Arciniega · Software Architect and backend Tech Lead', 'Pablo Arciniega, Software Architect and backend Tech Lead. I design platforms a small team can run, and I put AI into production. Remote from Ecuador.']
+    es: ['Pablo Arciniega · Tech Lead backend y Arquitecto de Software', 'Pablo Arciniega, Tech Lead backend y Arquitecto de Software que sigue programando. Lidero equipos backend desde el código, y llevo la IA a producción. Remoto desde Ecuador.'],
+    en: ['Pablo Arciniega · Hands-on backend Tech Lead and Software Architect', 'Pablo Arciniega, hands-on backend Tech Lead and Software Architect. I lead backend teams from inside the code, and I put AI into production. Remote from Ecuador.']
   };
   /* The choice lives in the URL (?lang=es) so each language has a link that can be shared */
   const setLang = (l, save) => {
