@@ -291,7 +291,9 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
         <p class="ctx">Airpals Courier</p>
         <h3><span class="es">IA dentro del proceso de desarrollo</span><span class="en">AI inside the development process</span></h3>
         <p class="es">Introduje el desarrollo guiado por especificaciones y asistido por agentes de IA (GitHub Spec Kit, Claude Code, MCP): primero requisitos y plan, después código. También construí un servidor MCP que permite a agentes de IA cotizar envíos directamente en la plataforma.</p>
+        <p class="es">Uso a diario Claude Code y Google Antigravity con mi propio flujo de trabajo, que aplico en Airpals y PapagayoDev: skills que analizan el impacto de actualizar una dependencia antes de cambiar nada, y directivas que fijan las reglas de desarrollo y arquitectura. Yo tomo las decisiones de arquitectura y los agentes las documentan como ADRs.</p>
         <p class="en">I introduced spec-driven, AI-agent-assisted development (GitHub Spec Kit, Claude Code, MCP): requirements and a plan first, code second. I also built an MCP server that lets AI agents quote deliveries directly on the platform.</p>
+        <p class="en">I work daily with Claude Code and Google Antigravity on my own agentic workflow, which I apply at Airpals and PapagayoDev: skills that analyze the impact of a dependency upgrade before anything changes, and agent directives that hold the development and architecture rules. I make the architectural decisions, and the agents document them as ADRs.</p>
       </div>
     </article>
 
@@ -497,6 +499,7 @@ h3{font-family:var(--sc);font-weight:600;margin:0;letter-spacing:-.005em}
     ['DDD y ADRs', 'DDD and ADRs', [0,0,0,1,0]],
     ['LLMs y RAG (Gemini, Claude, n8n)', 'LLMs and RAG (Gemini, Claude, n8n)', [0,0,0,0,1]],
     ['MCP y desarrollo con agentes de IA', 'MCP and agent-assisted development', [0,0,0,1,0]],
+    ['Flujo propio con agentes (skills, directivas, ADRs)', 'Own agentic workflow (skills, directives, ADRs)', [0,0,0,1,1]],
     ['Next.js y React', 'Next.js and React', [0,0,0,0,1]]
   ];
   document.getElementById('mx').innerHTML = rows.map(([es, en, v, n]) =>
